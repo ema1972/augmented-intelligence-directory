@@ -282,7 +282,9 @@ section.block{scroll-margin-top:8px}
 
   <section class="block" id="audiolibro" style="padding-top:0">
     <div class="wrap split">
-      <div class="head" style="margin:0"><h2 data-i18n="aud_h"></h2><p data-i18n="aud_p"></p></div>
+      <div class="head" style="margin:0"><h2 data-i18n="aud_h"></h2><p data-i18n="aud_p"></p>
+        <p data-i18n="res_p" style="margin-top:18px"></p>
+        <div class="dl" id="audio-res"></div></div>
       <div class="player">
         <div class="meta"><b data-i18n="aud_track"></b><span data-i18n="aud_voice"></span></div>
         <div class="controls">
@@ -356,6 +358,7 @@ section.block{scroll-margin-top:8px}
       en: { paperback:"https://www.amazon.it/dp/B0HS8VQMSN", hardcover:"https://www.amazon.it/dp/B0HS8SQSZT", kindle:"https://www.amazon.it/dp/B0HQJ87VQK", apple:"https://books.apple.com/it/book/augmented-intelligence/id6748159328", audiobook:"https://www.audible.it/pd/B0HQWKX248", spotify:"https://open.spotify.com/show/0mdjeMRbjDrj0cOWnTVaxR" }
     },
     gift: { it:"assets/pdf/Intelligenza-Aumentata_Capitolo-09_Dal-prompt-al-prodotto.pdf", en:"assets/pdf/Augmented-Intelligence_Chapter-09_From-Prompt-to-Product.pdf" },
+    audioRes: { it:"assets/pdf/Intelligenza-Aumentata_Risorse-audiolibro.pdf", en:"assets/pdf/Augmented-Intelligence_Audiobook-companion.pdf" },
     videoFrom: "2026-11-18",
     linkedin: "https://www.linkedin.com/in/emanuelecastagno/",
     library: "https://castagno.biz/prompts.html"
@@ -458,6 +461,8 @@ section.block{scroll-margin-top:8px}
       out_h:"Cosa porti nel tuo lavoro", out_p:"Non teoria. Ogni capitolo finisce in qualcosa che puoi applicare il giorno dopo.",
       out:[["Fai domande migliori all'AI","Capitolo 2","Come si scrive un prompt chiaro e come si ottiene una risposta che serve."],["Email, riunioni e documenti in meno tempo","Capitoli 3, 4 e 5","Sommari, revisioni, presentazioni e contenuti, con i prompt già pronti."],["Un coach per imparare e per la tua carriera","Capitoli 6 e 7","Dal piano di studio alla simulazione di un colloquio di lavoro."],["Da un'idea a un prodotto","Capitolo 9, nuovo","Il vibe coding spiegato con un progetto vero, dal prompt al prodotto."]],
       vid_h:"Te lo racconto in 43 secondi", vid_p:"Perché ho riscritto il libro, a chi serve e cosa trovi dentro. Ha i sottotitoli: lo guardi anche senza audio.", video:"assets/video/libro-it.mp4", poster:"assets/video/poster-it.jpg",
+      res_p:"Prompt, tabelle, schemi e link citati nell’audiolibro sono raccolti in un PDF da tenere a portata di mano mentre ascolti.",
+      res_items:[["it","Risorse dell’audiolibro in italiano","PDF, 83 pagine","Scarica il PDF"],["en","Risorse dell’audiolibro in inglese","PDF, 77 pagine","Scarica il PDF"]],
       aud_h:"Ascolta 75 secondi", aud_p:"Per la prima volta il libro è anche un audiolibro. Lo legge una voce sintetica, e su ogni piattaforma è indicato. L'estratto viene dal capitolo 9.",
       toc_h:"Cosa c'è dentro", toc_p:"Dodici capitoli, dall'uso quotidiano dell'AI agli agenti, ai robot e alle regole. I quattro capitoli segnati sono nuovi in questa edizione.",
       first_ed:"Prima edizione", first_date:"luglio 2025", second_ed:"Seconda edizione", second_date:"novembre 2026",
@@ -501,6 +506,8 @@ section.block{scroll-margin-top:8px}
       out_h:"What you take back to work", out_p:"Not theory. Every chapter ends in something you can apply the next day.",
       out:[["Ask AI better questions","Chapter 2","How to write a clear prompt and get an answer you can use."],["Emails, meetings and documents in less time","Chapters 3, 4 and 5","Summaries, reviews, presentations and content, with the prompts ready."],["A coach for learning and for your career","Chapters 6 and 7","From a study plan to a mock job interview."],["From an idea to a product","Chapter 9, new","Vibe coding explained through a real project, from prompt to product."]],
       vid_h:"The book in 43 seconds", vid_p:"Why I rewrote it, who it is for and what you will find inside. It is subtitled, so you can watch it without sound.", video:"assets/video/libro-en.mp4", poster:"assets/video/poster-en.jpg",
+      res_p:"The prompts, tables, diagrams and links mentioned in the audiobook are collected in a PDF to keep at hand while you listen.",
+      res_items:[["en","Audiobook companion in English","PDF, 77 pages","Download the PDF"],["it","Audiobook companion in Italian","PDF, 83 pages","Download the PDF"]],
       aud_h:"Listen to 75 seconds", aud_p:"For the first time the book is also an audiobook. It is narrated by a synthetic voice, and every platform says so. The sample comes from chapter 9.",
       toc_h:"What's inside", toc_p:"Twelve chapters, from everyday use of AI to agents, robots and rules. The four marked chapters are new in this edition.",
       first_ed:"First edition", first_date:"July 2025", second_ed:"Second edition", second_date:"November 2026",
@@ -540,6 +547,9 @@ section.block{scroll-margin-top:8px}
       var url = CONFIG.gift[g[0]];
       var right = url ? "<a class=\"btn btn-primary\" data-track=\"gift-pdf-" + g[0] + "\" href=\"" + esc(url) + "\" target=\"_blank\" rel=\"noopener\">" + esc(g[4]) + "</a>" : "<span class=\"when\">" + esc(g[3]) + "</span>";
       return "<div class=\"dl-item\"><div><b>" + esc(g[1]) + "</b><small>" + esc(g[2]) + "</small></div>" + right + "</div>";
+    }).join("");
+    $("audio-res").innerHTML = t.res_items.map(function(r){
+      return "<div class=\"dl-item\"><div><b>" + esc(r[1]) + "</b><small>" + esc(r[2]) + "</small></div><a class=\"btn btn-ghost\" data-track=\"audio-pdf-" + r[0] + "\" href=\"" + esc(CONFIG.audioRes[r[0]]) + "\" target=\"_blank\" rel=\"noopener\">" + esc(r[3]) + "</a></div>";
     }).join("");
     $("bars").innerHTML = t.bars.map(function(b){ return "<div class=\"bar\"><span>" + esc(b[0]) + "</span><i style=\"--n:" + b[1] + "\"></i><b>" + b[1] + "</b></div>"; }).join("");
     $("try-text").textContent = FEYN[lang]; $("copy").textContent = t.copy;
